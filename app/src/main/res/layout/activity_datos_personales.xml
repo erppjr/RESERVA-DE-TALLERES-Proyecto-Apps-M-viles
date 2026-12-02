@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".DatosPersonalesActivity">
+
+    <!-- Contenedor principal del activity en vertical -->
+
+    <LinearLayout
+        android:id="@+id/llPrincipal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        >
+
+
+        <!-- Titulo de pantalla -->
+
+        <TextView
+            android:id="@+id/tvTitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Reserva de Talleres"
+            android:textSize="24sp"
+            android:gravity="center"
+            android:layout_marginBottom="24dp"
+            />
+
+        <!-- Campos de datos personales -->
+
+
+        <!-- he probado a encapsular el texview y el edittext para introducir el
+        nombre para comprobar como se comportan estos elementos dentro de un contenedor
+        respecto al padding y tamaño de la pantalla. al encapsularlo
+        """" supuestamente puedo modificar sus parametros de manera general"""
+        pero para crear esta activity no hace falta,
+        si pasais el raton por encima de la vista previa podeis ver
+        que estan dentro de un contenedor
+        NOTA: no olvideis indicar su orientacion en vertical para que se muestren correctamente-->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp">
+
+            <!-- Campo de nombre -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nombre Completo"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <EditText
+                android:id="@+id/etNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Ingrese su nombre completo"
+                android:inputType="textPersonName"
+                android:minHeight="48dp" />
+        </LinearLayout>
+
+        <!-- Campo de correo electrónico -->
+
+        <!-- Como podeis ver el resto de campos a rellenar
+         no estan metidos en un contenedor en la vista previa y
+          hay que añadir android:layout_marginBottom="16dp"
+           al edit text para que tenga la misma separacion -->
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Correo Electrónico"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <EditText
+            android:id="@+id/etCorreo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ingrese su correo electrónico"
+            android:inputType="textEmailAddress"
+            android:minHeight="48dp"
+            android:layout_marginBottom="16dp"/>
+
+
+        <!-- Campo de teléfono -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Teléfono"
+            android:textSize="14sp"
+            android:layout_marginBottom="4dp" />
+
+        <EditText
+            android:id="@+id/etTelefono"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ingrese su número de teléfono"
+            android:inputType="phone"
+            android:minHeight="48dp"/>
+        <!-- Aqui no añado android:layout_marginBottom="16dp" porque el tamaño del switch ya
+        nos proporciona la separacion visual necesaria -->
+
+        <!-- Activar notificaciones -->
+
+        <Switch
+            android:id="@+id/swNotificaciones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Recibir notificaciones de la academia"
+            android:minHeight="48dp"
+            />
+
+        <!--seleccionar si deseo recibir informacion -->
+
+        <CheckBox
+            android:id="@+id/cbInformacion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Deseo recibir información sobre próximos talleres"
+            android:minHeight="48dp"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Botones -->
+
+
+        <!-- Aqui si uso linearLayaout como contenedor
+        para poder colocar los botones  -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+        <!--android:orientation="horizontal"
+        no hace falta porque ya lo coloca en horizontal por defecto -->
+
+            <!-- Boton Limpiar -->
+            <Button
+                android:id="@+id/btnLimpiar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Limpiar" />
+
+            <!-- Boton Continuar -->
+            <Button
+                android:id="@+id/btnContinuar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="Continuar" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
